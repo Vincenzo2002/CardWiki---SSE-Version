@@ -1,6 +1,7 @@
 # CardWiki
 
 ![CardWiki logo](frontend/src/assets/logo.png)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FVincenzo2002%2FCardWiki---SSE-Version.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FVincenzo2002%2FCardWiki---SSE-Version?ref=badge_shield)
 
 A flashcard learning web app where decks can be edited collaboratively (like in a wiki).
 
@@ -138,3 +139,7 @@ also bring optimizations into the reference application.
 Issues and pull requests are welcome!
 
 For contributing code, check out our [contributions guide](CONTRIBUTING.md).
+
+
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FVincenzo2002%2FCardWiki---SSE-Version.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FVincenzo2002%2FCardWiki---SSE-Version?ref=badge_large)
