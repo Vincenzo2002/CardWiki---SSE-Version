@@ -32,6 +32,8 @@ import java.util.*;
 @Order(2)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
+    static final int TOKEN_COOKIE_MAX_AGE_SECONDS = 60;
+
     private final SecurityProps securityProps;
 
     private final UserService userService;
@@ -54,6 +56,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .compact();
         final Cookie tokenCookie = new Cookie("token", token);
         tokenCookie.setPath("/");
+        // The frontend reads the cookie once after login and stores the token,
+        // so the cookie only needs to live long enough for that redirect.
+        tokenCookie.setMaxAge(TOKEN_COOKIE_MAX_AGE_SECONDS);
         tokenCookie.setSecure(request.getServletContext().getSessionCookieConfig().isSecure());
         response.addCookie(tokenCookie);
     }

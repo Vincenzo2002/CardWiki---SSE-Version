@@ -11,6 +11,10 @@ spring:
     driver-class-name: org.h2.Driver
     username: admin
     password: EDITME
+  # The H2 web console must not be reachable in production.
+  h2:
+    console:
+      enabled: false
   security:
     oauth2:
       client:

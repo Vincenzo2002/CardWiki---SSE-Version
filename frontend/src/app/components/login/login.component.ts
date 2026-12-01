@@ -59,9 +59,11 @@ export class LoginComponent implements OnInit {
 
   private handleSuccessfulLogin(): void {
     this.authService.updateToken(parseCookie(document.cookie).token);
+    // The token is now stored by AuthService; remove the cookie so it does
+    // not stay in the browser.
+    document.cookie = 'token=; Max-Age=0; path=/';
     this.authService.whoAmI().subscribe((info) => {
       this.oAuthInfo = info;
-      console.log(info);
       if (info.authId === null) {
         return; // TODO proper error handling?
       }

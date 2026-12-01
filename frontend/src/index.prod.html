@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Content Security Policy for production builds. Scripts may only be
+      loaded from the site itself. connect-src and img-src allow HTTPS
+      backends and the local backend at http://localhost:8080; adjust them
+      together with backendBaseUri in src/environments/config.prod.ts.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http://localhost:8080; font-src 'self' data:; connect-src 'self' https: http://localhost:8080; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>CardWiki</title>
+    <base href="/" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="stylesheet" href="assets/print.css" media="print" />
+  </head>
+  <body class="theme-root">
+    <app-root></app-root>
+  </body>
+</html>

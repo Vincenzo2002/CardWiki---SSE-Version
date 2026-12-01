@@ -26,6 +26,11 @@
             Log in with {{ provider.name }}
             <!--<span class="ml-2 mb-1" style="width: 24px;"></span> padding?-->
           </a>
+          <p class="small text-muted mt-3 mb-0">
+            The
+            <a routerLink="/privacy">privacy notice</a>
+            explains which data CardWiki stores when you log in.
+          </p>
         </div>
 
         <div *ngIf="oAuthInfo" class="card-body px-4">
