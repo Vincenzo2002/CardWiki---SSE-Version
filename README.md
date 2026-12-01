@@ -4,9 +4,8 @@
 
 A flashcard learning web app where decks can be edited collaboratively (like in a wiki).
 
-![Backend Tests](https://github.com/cardwiki/cardwiki/workflows/Backend%20Tests/badge.svg)
-![Frontend Tests](https://github.com/cardwiki/cardwiki/workflows/Frontend%20Tests/badge.svg)
-![Backend code coverage](https://codecov.io/gh/cardwiki/cardwiki/branch/master/graph/badge.svg)
+![Backend Tests](https://github.com/Vincenzo2002/CardWiki---SSE-Version/actions/workflows/maven.yml/badge.svg?branch=master)
+![Frontend Tests](https://github.com/Vincenzo2002/CardWiki---SSE-Version/actions/workflows/node.js.yml/badge.svg?branch=master)
 [![FOSSA license scan](https://app.fossa.com/api/projects/custom%2B65427%2Fcardwiki-sse.svg?type=shield&issueType=license)](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md)
 
 ## Features
