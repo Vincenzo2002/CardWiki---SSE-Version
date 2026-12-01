@@ -1,9 +1,6 @@
-# Legal assessment of CardWiki with FOSSA (baseline)
+# Legal Assessment of CardWiki with FOSSA (Baseline)
 
-This report addresses issue #12. It reviews the licences of CardWiki's
-dependencies, the licensing of the project itself and the privacy aspects of
-sign-in. Scanner findings and conclusions from our manual review are kept
-separate.
+It reviews the software licences used by CardWiki's external libraries, the licence of CardWiki itself, and user privacy during sign-in. Automated scanner results are kept separate from our manual review.
 
 ## Setup
 
@@ -15,109 +12,66 @@ separate.
 | Policy | *Standard Bundle Distribution* (default) |
 | Configuration | [`.fossa.yml`](../../../.fossa.yml) |
 
-[`.fossa.yml`](../../../.fossa.yml) limits the scan to the deployed
-application: the npm `frontend` and the Maven `backend` module. The JMH
-`benchmarks` module and the parent POM are excluded. FOSSA analyses
-production dependencies only (no npm `devDependencies` or Maven `test` scope).
+The scan only checks the code actually used to run the app: the `frontend` and the `backend` (excluding internal testing and benchmarking tools).
 
-Dependencies were installed with Node.js 24 and Java 22 instead of the pinned
-Node.js 14 and JDK 11. This does not affect the result, because FOSSA reads
-versions from `package-lock.json` and the Maven dependency tree. Absolute
-local paths in [`fossa-analyze-output.json`](fossa-analyze-output.json) were
-replaced with relative ones.
-
-## Scanner findings
+## Scanner Findings
 
 ![FOSSA summary](FOSSA-Overview.png)
 
-| Project | Dependencies (direct) | Licensing issues | Vulnerabilities (critical) |
+| Project | Total Libraries (Direct) | Licence Alerts | Security Vulnerabilities (Critical) |
 | --- | ---: | ---: | ---: |
-| Frontend (npm) | 111 (25) | 0 | 36 (3) |
-| Backend (Maven) | 103 (18) | 36 | 195 (29) |
+| Frontend | 111 (25) | 0 | 36 (3) |
+| Backend | 103 (18) | 36 | 195 (29) |
 | **Total** | **214 (43)** | **36** | **231 (32)** |
 
-FOSSA found 37 licences and 39 outdated dependencies, for a total of 306
-issues; `fossa test` therefore fails. All licensing issues concern 18 backend
-components. Most vulnerabilities come from libraries managed by the old Spring
-Boot version (Tomcat 9.0.34, Jackson 2.9.10.3, Spring Security 5.3.2), H2 and
-Liquibase.
+FOSSA detected 37 different licences and 39 outdated libraries, resulting in **306 total alerts** (causing the automated check to fail). All 36 licence alerts come from 18 backend libraries. Most security vulnerabilities stem from outdated core frameworks (Spring Boot, Tomcat, Jackson, Spring Security, H2, and Liquibase).
 
-Exports: [licensing](CSV_Licensing_ISSUES_2026-12-01_172835437Z.csv),
-[vulnerabilities](CSV_Vulnerability_ISSUES_2026-12-01_172525366Z.csv),
-[outdated](CSV_Quality_ISSUES_2026-12-01_172820359Z.csv),
-[licence report](FOSSA-ReportLicensing.html). Screenshots:
-[issues](FOSSA-IssuesPage.png), [licences](FOSSA-LicensesPage.png),
-[dependencies](FOSSA-DependenciesPage.png), [scan](FOSSA-ActivityPage.png).
+**Detailed Exports & Screenshots:**
+- **Exports:** [Licences](CSV_Licensing_ISSUES_2026-12-01_172835437Z.csv.zip) | [Vulnerabilities](CSV_Vulnerability_ISSUES_2026-12-01_172525366Z.csv.zip) | [Outdated Libraries](CSV_Quality_ISSUES_2026-12-01_172820359Z.csv.zip) | [Full Licence Report](FOSSA-ReportLicensing.html)
+- **Screenshots:** [Alerts](FOSSA-IssuesPage.png) | [Licences](FOSSA-LicensesPage.png) | [Libraries](FOSSA-DependenciesPage.png) | [Scan Details](FOSSA-ActivityPage.png)
 
-## Manual review of the licensing issues
+## Manual Review of Licence Alerts
 
-The policy assumes that the software is distributed. In practice, the backend
-runs as a service on the operator's server, and none of the licences found is
-network-copyleft (e.g. AGPL). The frontend is distributed to the browser
-through GitHub Pages, but has no licensing issues.
+The FOSSA policy assumes that the software is distributed to others. In practice, the backend only runs as a service on our server, and none of the licences found requires sharing the source code of a network service (such as the AGPL). The frontend is sent to users' browsers through GitHub Pages, but it has no licence alerts.
 
-| Components | FOSSA flag | Conclusion |
+| Libraries | FOSSA Alert | Manual Review Conclusion |
 | --- | --- | --- |
-| Jakarta APIs, JAXB, istack, FastInfoset, stax-ex, TXW2 | GPL-2.0 w/ Classpath Exception, CDDL, EPL-2.0 | Dual licences; the Classpath Exception allows linking. Low risk. |
-| H2 1.4.200 | MPL-2.0, EPL-1.0, LGPL-3.0+ | Dual licence MPL-2.0 or EPL-1.0. Low risk. |
-| Logback 1.2.3 | LGPL-2.1, LGPL-3.0 | Dual licence EPL-1.0 or LGPL-2.1. **LGPL-3.0 is a false positive**: FOSSA reads the unversioned name "GNU Lesser General Public License" in the `logback-parent` POM as LGPL-3.0, although its URL points to LGPL-2.1. |
-| `javax.mail`, `jaxb-api`, `javax.activation-api` | GPL-2.0-only | **False positive**: the POMs and licence files declare CDDL-1.1 or GPL-2.0 *with* Classpath Exception. |
-| Hibernate Commons Annotations 5.1.0 | LGPL-2.1+ | Real weak copyleft; satisfied by using the library unmodified and keeping its notices. |
-| Liquibase 4.0.0 | LGPL-3.0, CDDL-1.0, CPL-1.0 | Apache-2.0 project with bundled files under other licences; resolved in 4.8.0. |
+| Jakarta APIs, JAXB, istack, FastInfoset, stax-ex, TXW2 | GPL-2.0 w/ Classpath Exception, CDDL, EPL-2.0 | **Low risk.** These offer multiple licence options or include exceptions that safely allow us to use them in our app. |
+| H2 1.4.200 | MPL-2.0, EPL-1.0, LGPL-3.0+ | **Low risk.** Offers a choice of permissive licences (MPL-2.0 or EPL-1.0). |
+| Logback 1.2.3 | LGPL-2.1, LGPL-3.0 | **Low risk / False positive.** Offers EPL-1.0 or LGPL-2.1. FOSSA misread the documentation and falsely flagged LGPL-3.0. |
+| `javax.mail`, `jaxb-api`, `javax.activation-api` | GPL-2.0-only | **False positive.** The actual library files include the Classpath Exception, meaning they do not restrict our code. |
+| Hibernate Commons Annotations 5.1.0 | LGPL-2.1+ | **Low risk.** Requires keeping original copyright notices and not modifying the library itself, which we already follow. |
+| Liquibase 4.0.0 | LGPL-3.0, CDDL-1.0, CPL-1.0 | **Low risk.** Uses an Apache-2.0 licence with a few bundled files; these alerts disappear in version 4.8.0. |
 
-**Result:** none of the 36 issues blocks the current use of CardWiki. Five are
-false positives, and the remaining obligations (notices, LGPL) only become
-relevant if the backend is distributed as a binary or Docker image.
+**Bottom line:** None of the 36 alerts prevent us from running CardWiki as we do today. Five are scanner errors (false positives), and the remaining rules only matter if we ever distribute the backend software directly to others.
 
-## Project licence and privacy
+## Project Licence and Privacy
 
-**No licence.** Neither this repository nor the original
-[`cardwiki/cardwiki`](https://github.com/cardwiki/cardwiki) has a `LICENSE`
-file, and the package files declare none. Without a licence, others have no
-explicit right to reuse, modify or redistribute the code. The original was a
-TU Wien student project; who holds the rights is undocumented.
+- **Missing Project Licence:** Neither this repository nor the original [`cardwiki/cardwiki`](https://github.com/cardwiki/cardwiki) project includes a `LICENSE` file. Without one, no one has clear legal permission to reuse, modify, or share the code.
+- **Hidden Legal Notices:** The frontend build creates a `3rdpartylicenses.txt` file listing third-party credits, but there is no link to it on the website.
+- **Privacy Concerns:** Users log in via GitHub, GitLab, or Google. CardWiki stores their account ID, username, profile description, content, and study progress. While users can export their data, only an admin can delete an account. We identified five privacy and security risks:
+  1. **No Privacy Policy:** There is no page explaining what user data is collected and why (required by GDPR Art. 13).
+  2. **Incomplete Account Deletion:** Deleting an account only hides it ("soft delete"); the username and content remain in the database without informing the user.
+  3. **Exposed Database Console:** The H2 database web console is turned on in production (`application.yml`) and is only protected by a password.
+  4. **Insecure Login Tokens:** The frontend stores the user's login token in browser storage (`localStorage`), making it vulnerable to malicious scripts (XSS), and logs the user's account ID in the browser console.
+  5. **Outdated Libraries:** Known security flaws in older libraries put user data at risk (GDPR Art. 32).
 
-**Third-party notices.** The Angular build generates `3rdpartylicenses.txt`,
-which is published on GitHub Pages but not linked from the application.
+## Recommended Improvements
 
-**Privacy.** Users sign in with GitHub, GitLab or Google. CardWiki stores the
-provider account ID, a username and description, and the user's content and
-learning progress. Users can already export their data and delete their
-account. We found these risks:
-
-- **No privacy notice** explains what data is collected and why, as required
-  by GDPR (Art. 13).
-- **Account deletion is a soft delete**: username and content remain, but
-  users are not told.
-- **The H2 web console is enabled in production** (`application.yml`) and is
-  protected only by the database password.
-- **The login token is readable by scripts**: the frontend reads it from a
-  cookie and keeps it in `localStorage`, so an XSS flaw could steal it. The
-  login code also prints the account ID to the browser console.
-- **Vulnerable dependencies** weaken the security of personal data (GDPR
-  Art. 32).
-
-## Proposed improvements
-
-| Risk | Improvement |
+| Issue | Recommended Action |
 | --- | --- |
-| No project licence | Add a `LICENSE` file (e.g. MIT) and licence fields in `package.json` and the POMs. |
-| Notices not reachable | Link `3rdpartylicenses.txt` from the footer; add a `NOTICE` file for the backend from FOSSA's attribution report. |
-| Liquibase findings and vulnerability | Upgrade `liquibase-core` to 4.8.0 or later. |
-| False positives in FOSSA | Mark the five false positives as ignored in FOSSA, with the reason. |
-| No privacy notice | Add a privacy page (data, purpose, retention, rights, soft deletion) linked from login and footer. |
-| H2 console in production | Set `spring.h2.console.enabled: false` in `application-prod.yml`. |
-| Token readable by scripts | Delete the cookie after reading it, remove the `console.log` and add a Content Security Policy; in the long term, use an `HttpOnly` cookie. |
-| Vulnerable dependencies | Upgrade Spring Boot, H2 and Angular, and run `fossa analyze && fossa test` in CI. |
+| No project licence | Add a `LICENSE` file (e.g., MIT) and declare it in `package.json` and the Maven POM files. |
+| Hidden third-party notices | Link `3rdpartylicenses.txt` in the website footer, and add a `NOTICE` file for backend libraries using FOSSA's report. |
+| Liquibase alerts & security flaw | Upgrade `liquibase-core` to version 4.8.0 or newer. |
+| Scanner false positives | Mark the five false positives as "ignored" in FOSSA with a brief explanation. |
+| No privacy policy | Add a privacy page explaining data collection, retention, user rights, and account deletion, linked from the login page and footer. |
+| Exposed database console | Disable the H2 console in production (`spring.h2.console.enabled: false` in `application-prod.yml`). |
+| Insecure login tokens | Delete the login cookie right after reading it, remove `console.log` statements, add a Content Security Policy, and eventually switch to secure `HttpOnly` cookies. |
+| Outdated libraries | Upgrade Spring Boot, H2, and Angular, and automate FOSSA checks (`fossa analyze && fossa test`) in our CI pipeline. |
 
 ## Limitations
 
-- The free plan limits scan and browsing depth; very deep dependencies may be
-  missing.
-- Development and test dependencies were not scanned.
-- Automated licence detection can be wrong; our conclusions are an
-  interpretation, not legal advice.
-- The privacy review is based on code and configuration, not on a live
-  deployment.
+- **Free Plan Limits:** FOSSA's free tier does not scan deeply nested sub-libraries, so some indirect dependencies may be missing.
+- **Production Only:** Tools used only for development and testing were excluded from the scan.
 
-These results are the baseline for future scans with the same `.fossa.yml`.
+These results serve as our baseline for future scans using the same `.fossa.yml` configuration.
