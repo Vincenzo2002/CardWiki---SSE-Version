@@ -78,7 +78,7 @@ The drop from 36 to 0 active licensing issues has two different causes. Only 3 i
 - No active licensing issue remains ([`FOSSA-IssuesLicenseIgnored.png`](FOSSA-IssuesLicenseIgnored.png)), so FOSSA did not generate a licensing CSV export.
 - The other vulnerabilities and outdated dependencies remain: they require upgrades of Spring Boot, H2 and Angular.
 
-Evidence: [vulnerabilities](CSV_Vulnerability_ISSUES_2026-12-01_191525386Z.csv.zip), [outdated](CSV_Quality_ISSUES_2026-12-01_191605372Z.csv.zip), [`fossa-analyze-output.json`](fossa-analyze-output.json) (local paths made relative).
+Evidence: [vulnerabilities](exports/CSV_Vulnerability_ISSUES_2026-12-01_191525386Z.csv.zip), [outdated](exports/CSV_Quality_ISSUES_2026-12-01_191605372Z.csv.zip), [`fossa-analyze-output.json`](exports/fossa-analyze-output.json) (local paths made relative).
 
 ## Verification
 

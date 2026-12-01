@@ -27,7 +27,7 @@ The scan only checks the code actually used to run the app: the `frontend` and t
 FOSSA detected 37 different licences and 39 outdated libraries, resulting in **306 total alerts** (causing the automated check to fail). All 36 licence alerts come from 18 backend libraries. Most security vulnerabilities stem from outdated core frameworks (Spring Boot, Tomcat, Jackson, Spring Security, H2, and Liquibase).
 
 **Detailed Exports & Screenshots:**
-- **Exports:** [Licences](CSV_Licensing_ISSUES_2026-12-01_172835437Z.csv.zip) | [Vulnerabilities](CSV_Vulnerability_ISSUES_2026-12-01_172525366Z.csv.zip) | [Outdated Libraries](CSV_Quality_ISSUES_2026-12-01_172820359Z.csv.zip) | [Full Licence Report](FOSSA-ReportLicensing.html)
+- **Exports:** [Licences](exports/CSV_Licensing_ISSUES_2026-12-01_172835437Z.csv.zip) | [Vulnerabilities](exports/CSV_Vulnerability_ISSUES_2026-12-01_172525366Z.csv.zip) | [Outdated Libraries](exports/CSV_Quality_ISSUES_2026-12-01_172820359Z.csv.zip) | [Full Licence Report](FOSSA-ReportLicensing.html)
 - **Screenshots:** [Alerts](FOSSA-IssuesPage.png) | [Licences](FOSSA-LicensesPage.png) | [Libraries](FOSSA-DependenciesPage.png) | [Scan Details](FOSSA-ActivityPage.png)
 
 ## Manual Review of Licence Alerts
