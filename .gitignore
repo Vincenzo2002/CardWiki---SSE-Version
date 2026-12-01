@@ -47,3 +47,6 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+# Temporary output of the FOSSA Maven analysis
+/target/
