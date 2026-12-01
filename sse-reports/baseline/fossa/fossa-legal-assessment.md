@@ -37,10 +37,10 @@ The FOSSA policy assumes that the software is distributed to others. In practice
 | Libraries | FOSSA Alert | Manual Review Conclusion |
 | --- | --- | --- |
 | Jakarta APIs, JAXB, istack, FastInfoset, stax-ex, TXW2 | GPL-2.0 w/ Classpath Exception, CDDL, EPL-2.0 | **Low risk.** These offer multiple licence options or include exceptions that safely allow us to use them in our app. |
-| H2 1.4.200 | MPL-2.0, EPL-1.0, LGPL-3.0+ | **Low risk.** Offers a choice of permissive licences (MPL-2.0 or EPL-1.0). |
-| Logback 1.2.3 | LGPL-2.1, LGPL-3.0 | **Low risk / False positive.** Offers EPL-1.0 or LGPL-2.1. FOSSA misread the documentation and falsely flagged LGPL-3.0. |
+| H2 1.4.200 | MPL-2.0, EPL-1.0, LGPL-3.0+ | **Low risk.** Offers a choice of two weak-copyleft licences (MPL-2.0 or EPL-1.0). |
+| Logback 1.2.3 | LGPL-2.1, LGPL-3.0 | **Low risk / False positive.** Offers EPL-1.0 or LGPL-2.1. FOSSA misread the unversioned licence name in the library's POM and falsely flagged LGPL-3.0. |
 | `javax.mail`, `jaxb-api`, `javax.activation-api` | GPL-2.0-only | **False positive.** The actual library files include the Classpath Exception, meaning they do not restrict our code. |
-| Hibernate Commons Annotations 5.1.0 | LGPL-2.1+ | **Low risk.** Requires keeping original copyright notices and not modifying the library itself, which we already follow. |
+| Hibernate Commons Annotations 5.1.0 | LGPL-2.1+ | **Low risk.** Requires keeping the original copyright notices; since we use the library unmodified, no further obligations apply. |
 | Liquibase 4.0.0 | LGPL-3.0, CDDL-1.0, CPL-1.0 | **Low risk.** Uses an Apache-2.0 licence with a few bundled files; these alerts disappear in version 4.8.0. |
 
 **Bottom line:** None of the 36 alerts prevent us from running CardWiki as we do today. Five are scanner errors (false positives), and the remaining rules only matter if we ever distribute the backend software directly to others.
@@ -71,7 +71,7 @@ The FOSSA policy assumes that the software is distributed to others. In practice
 
 ## Limitations
 
-- **Free Plan Limits:** FOSSA's free tier does not scan deeply nested sub-libraries, so some indirect dependencies may be missing.
+- **Free Plan Limits:** FOSSA's free tier limits scan and browsing depth, so some deeply nested dependencies may be missing.
 - **Production Only:** Tools used only for development and testing were excluded from the scan.
 
 These results serve as our baseline for future scans using the same `.fossa.yml` configuration.
