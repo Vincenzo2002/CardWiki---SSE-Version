@@ -19,6 +19,7 @@
     "ci:backend": "../backend/run-dev.sh"
   },
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "dependencies": {
     "@angular/animations": "9.1.1",
     "@angular/common": "9.1.1",
