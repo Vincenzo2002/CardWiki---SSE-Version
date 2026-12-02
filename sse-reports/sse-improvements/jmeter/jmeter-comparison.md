@@ -1,4 +1,4 @@
-# JMeter comparison: baseline vs SSE improvements
+# JMeter: load, stress, spike, and soak tests (baseline vs improvements)
 
 This report compares the JMeter runs of the baseline backend with the runs of
 the optimized backend. All figures are computed from the `summary.json` files of

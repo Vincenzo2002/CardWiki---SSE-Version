@@ -1,4 +1,4 @@
-# CardWiki load-test results
+# JMeter: load test (baseline)
 
 ## Test setup
 

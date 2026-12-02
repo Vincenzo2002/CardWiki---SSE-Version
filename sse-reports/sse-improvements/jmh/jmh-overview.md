@@ -1,4 +1,4 @@
-# JMH microbenchmark overview
+# JMH: microbenchmark overview (baseline vs improvements)
 
 Experiments: **2026-10-28 to 2026-10-30**. Reports reviewed: **2026-10-30**.
 

@@ -1,4 +1,4 @@
-# Deck copy optimization with JMH
+# JMH: deck copy (baseline vs improvements)
 
 Date: **2026-10-30**.
 
@@ -128,7 +128,7 @@ For the baseline, restore the original per-card `String.format` expression,
 remove the new shared message variable, rebuild, and use
 `sse-reports/baseline/jmh/simple-deck-service/`. Changing the output directory
 does not select a code version. See the
-[benchmark guide](../../../../benchmarks/README.md#copying-decks) for details.
+[benchmark guide](../../../../benchmarks/README.md#run) for the commands.
 
 ## 5. Conclusion and limitations
 

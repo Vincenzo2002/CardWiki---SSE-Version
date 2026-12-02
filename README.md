@@ -1,4 +1,4 @@
-# CardWiki
+# 🌱 CardWiki — SSE Version
 
 ![CardWiki logo](frontend/src/assets/logo.png)
 
@@ -8,7 +8,26 @@ A flashcard learning web app where decks can be edited collaboratively (like in 
 ![Frontend Tests](https://github.com/Vincenzo2002/CardWiki---SSE-Version/actions/workflows/node.js.yml/badge.svg?branch=master)
 [![FOSSA license scan](https://app.fossa.com/api/projects/custom%2B65427%2Fcardwiki-sse.svg?type=shield&issueType=license)](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md)
 
-## Features
+## 📌 Overview
+
+This repository adapts [CardWiki](https://github.com/cardwiki/cardwiki), a
+student project developed in 2020 at TU Wien (full credit to its original
+authors), for the **Sustainable Software Engineering (SSE)** course.
+
+The goal is to evaluate and improve the sustainability of CardWiki with the
+tools introduced during the course. We measure the original application, apply
+targeted changes, and compare the results under the same conditions. The
+analysis covers performance, energy consumption, code quality, the
+environmental footprint of the web pages, dependency licensing, and team
+collaboration.
+
+The frontend is deployed on GitHub Pages at
+<https://vincenzo2002.github.io/CardWiki---SSE-Version/> and is used for the
+Website Carbon and EcoIndex analyses. Only the frontend is deployed: its API
+calls target a backend at `http://localhost:8080`, so data appears only when a
+local backend is running.
+
+## ✨ Features
 
 * **Learn with spaced-repetition** (our algorithm is inspired by Anki & SuperMemo2)
 * **Markdown, LaTeX, images**
@@ -18,18 +37,18 @@ A flashcard learning web app where decks can be edited collaboratively (like in 
 * **Remix**: both decks and cards can be easily copied.
 * **No password**: Login with GitHub, GitLab or Google
 
-## Architecture
+## 🏛️ Architecture
 
 See the [architecture and reverse engineering analysis](docs/architecture-cardwiki.md)
 of the original CardWiki application.
 
-## Setup
+## 🛠️ Setup
 
 The backend is written in Java with [Spring Boot](https://spring.io/projects/spring-boot) and the [Hibernate ORM](https://hibernate.org/orm/). The frontend is written in TypeScript with [Angular](https://angular.io/).
 
 For setup instructions refer to the READMEs in [backend](backend/README.md) and [frontend](frontend/README.md).
 
-### Local development after cloning
+### 💻 Local development after cloning
 
 Install **JDK 11**, **Maven**, and **Node.js 14.21.3 with npm 6.14.18**.
 The `.nvmrc` pins the Node version used for local setup to the Node 14 series
@@ -64,7 +83,7 @@ VS Code settings in `.vscode/` are local and ignored by Git. Each developer must
 select their own JDK 11 installation. See [VS Code troubleshooting](backend/README.md#vs-code-troubleshooting)
 for extension compatibility and generated-source diagnostics.
 
-### Run locally with Docker Compose
+### 🐳 Run locally with Docker Compose
 
 Alternatively, install and start Docker with the Compose plugin (for example,
 Docker Desktop). You do not need Java, Maven, or Node installed on the host.
@@ -101,7 +120,7 @@ docker compose down
 To start again with an empty Docker database and no uploaded images, run
 `docker compose down --volumes`. This deletes the data in both Docker volumes.
 
-## Sustainable Software Engineering (SSE)
+## 🌍 Sustainable Software Engineering (SSE)
 
 The frontend, backend, and measurement tools are maintained in one repository:
 
@@ -109,12 +128,37 @@ The frontend, backend, and measurement tools are maintained in one repository:
 frontend/                  Angular application
 backend/                   Spring Boot application
 benchmarks/                Configured JMH benchmarks
+jmeter/                    JMeter test plans and runner
+docs/                      Architecture analysis
 sse-reports/
   baseline/                Results before optimization
   sse-improvements/        Results after optimization
 ```
 
-### Branches and improvements
+Each tool has its own directory under `baseline/` and `sse-improvements/`,
+with raw outputs, screenshots, and English notes. See the
+[reports guide](sse-reports/README.md) for what each run must record.
+
+### 🧰 Sustainability tools
+
+| Tool | Dimension | What we analysed | Main report |
+| --- | --- | --- | --- |
+| 🚀 [JMH](https://github.com/openjdk/jmh) | Backend performance | Seven microbenchmarks of backend mappers and services | [JMH overview](sse-reports/sse-improvements/jmh/jmh-overview.md) |
+| 🧪 [JMeter](https://jmeter.apache.org/) | Backend performance | Load, stress, spike, and soak tests of deck search and retrieval | [JMeter comparison](sse-reports/sse-improvements/jmeter/jmeter-comparison.md) |
+| ⚡ [EnergiBridge](https://github.com/tdurieux/EnergiBridge) | Energy consumption | CPU energy of the backend under the JMeter load and stress tests | [Baseline](sse-reports/baseline/energibridge/README.md), [improvements](sse-reports/sse-improvements/energibridge/README.md) |
+| ✅ Creedengo (SonarQube plugin) | Code quality | Energy-related code smells in the Java backend | [Review of the findings](sse-reports/sse-improvements/creedengo/creedengo-sonarqube-review.md) |
+| 🌐 [Website Carbon](https://www.websitecarbon.com/) | Web footprint | Estimated emissions of the deployed frontend pages | Screenshots: [baseline](sse-reports/baseline/websitecarbon/), [improvements](sse-reports/sse-improvements/websitecarbon/) |
+| 🍃 [EcoIndex](https://www.ecoindex.fr/) | Web footprint | Environmental score of the deployed frontend pages | Screenshots: [baseline](sse-reports/baseline/ecoindex/), [improvements](sse-reports/sse-improvements/ecoindex/) |
+| 🖼️ GreenIT-Analysis | Web footprint | Six frontend pages, measured in a local production build | [GreenIT report](sse-reports/sse-improvements/greenit-analysis/greenit-report.md) |
+| 🔐 [FOSSA](https://fossa.com/) | Legal | Licences of the backend and frontend dependencies | [Baseline](sse-reports/baseline/fossa/fossa-legal-assessment.md), [improvements](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md) |
+| 🧭 GUIDO | Social | Community smells in the team's collaboration | To complete: analysis not yet performed |
+
+Shorter execution times alone do not show lower energy consumption; only
+EnergiBridge measures energy directly.
+
+<a id="branches-and-improvements"></a>
+
+### 🔀 Branches and improvements
 
 The two permanent branches are `master` and `baseline`:
 
@@ -133,13 +177,19 @@ same test on the current application. Submit the tests and results to `master`
 through a pull request. Do not merge `master` into `baseline`, as that would
 also bring optimizations into the reference application.
 
-## Contributing
+## 👥 Credits
+
+CardWiki was originally developed by its authors at TU Wien:
+<https://github.com/cardwiki/cardwiki>. This repository extends their work for
+the SSE course.
+
+## 🤝 Contributing
 
 Issues and pull requests are welcome!
 
 For contributing code, check out our [contributions guide](CONTRIBUTING.md).
 
-## License
+## 📄 License
 
 The changes made by the CardWiki SSE contributors are licensed under the
 [MIT License](LICENSE). The original CardWiki code does not specify a licence

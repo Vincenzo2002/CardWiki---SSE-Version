@@ -1,4 +1,4 @@
-# Legal Assessment of CardWiki with FOSSA (Baseline)
+# FOSSA: legal assessment (baseline)
 
 It reviews the software licences used by CardWiki's external libraries, the licence of CardWiki itself, and user privacy during sign-in. Automated scanner results are kept separate from our manual review.
 

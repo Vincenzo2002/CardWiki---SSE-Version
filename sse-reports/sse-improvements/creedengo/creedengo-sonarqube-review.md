@@ -1,4 +1,4 @@
-# Summary of Creedengo and SonarQube corrections
+# Creedengo: SonarQube findings review (improvements)
 
 ## Changes implemented
 

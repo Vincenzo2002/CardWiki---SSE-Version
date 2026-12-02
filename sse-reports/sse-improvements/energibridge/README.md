@@ -1,4 +1,4 @@
-# EnergiBridge – Improved version
+# EnergiBridge: energy measurements (baseline vs improvements)
 
 Energy measurements of CardWiki after the improvements from issue #29, compared
 against the baseline scenario 2 (varied input, higher load) documented in
