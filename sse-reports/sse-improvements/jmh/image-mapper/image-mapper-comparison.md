@@ -1,4 +1,4 @@
-# Image mapper optimization with JMH
+# JMH: image mapper (baseline vs improvements)
 
 Date: **2026-10-29**.
 

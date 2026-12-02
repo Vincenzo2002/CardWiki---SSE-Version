@@ -1,4 +1,4 @@
-# CardWiki soak-test results
+# JMeter: soak test (baseline)
 
 ## Test setup
 

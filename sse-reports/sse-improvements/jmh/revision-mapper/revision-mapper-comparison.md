@@ -1,4 +1,4 @@
-# Revision mapper optimization with JMH
+# JMH: revision mapper (baseline vs improvements)
 
 Date: **2026-10-29**.
 

@@ -1,4 +1,4 @@
-# Image hash conversion optimization with JMH
+# JMH: image hash conversion (baseline vs improvements)
 
 Date: **2026-10-29**.
 

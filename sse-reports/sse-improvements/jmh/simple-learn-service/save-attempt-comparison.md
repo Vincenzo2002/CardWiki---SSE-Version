@@ -1,4 +1,4 @@
-# Learning attempt comparison with JMH
+# JMH: learning attempts (baseline vs improvements)
 
 Date: **2026-10-29**.
 

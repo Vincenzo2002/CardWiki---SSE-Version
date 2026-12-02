@@ -1,4 +1,4 @@
-# Category mapper optimization with JMH
+# JMH: category mapper (baseline vs improvements)
 
 Date: **2026-10-28**.
 

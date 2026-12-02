@@ -1,4 +1,4 @@
-# CardWiki stress-test results
+# JMeter: stress test (baseline)
 
 ## Test setup
 

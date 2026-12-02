@@ -43,3 +43,7 @@ mvnw.cmd text eol=crlf
 *.jar binary
 *.woff binary
 *.woff2 binary
+
+# GitHub language statistics
+# Measurement outputs and tooling are documentation, not application code.
+sse-reports/** linguist-documentation

@@ -1,4 +1,4 @@
-# CardWiki spike-test results
+# JMeter: spike test (baseline)
 
 ## Test setup
 

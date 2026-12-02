@@ -1,4 +1,4 @@
-# Legal Assessment of CardWiki: Improvements
+# FOSSA: legal assessment (improvements)
 
 This report describes the improvements made after the [baseline assessment](../../baseline/fossa/fossa-legal-assessment.md) (issue #12) and compares the FOSSA results. It covers licensing and notices, and the privacy and security risks found in the baseline.
 
