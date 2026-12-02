@@ -28,7 +28,7 @@ Each change refers to a risk from the baseline report. Paths are relative to the
 - 5 false positives: FOSSA reports GPL-2.0-only for `javax.mail`, `jaxb-api` and `javax.activation-api`, whose POMs declare CDDL-1.1 or GPL-2.0 _with_ Classpath Exception, and LGPL-3.0 for the two Logback modules, because their POM names the LGPL without a version while its URL points to LGPL-2.1;
 - 1 issue on Hibernate Commons Annotations (LGPL-2.1+), a real obligation met by using the library unmodified and keeping its notice.
 
-**Why ignore instead of fix.** These issues cannot be removed by upgrading: newer versions of Logback, H2, the Jakarta APIs and JAXB use the same licences, so only replacing core frameworks (Spring Boot, Hibernate, H2) would remove them. That is not justified, because the licences are compatible with how CardWiki is used: the FOSSA policy assumes the software is distributed, but the backend only runs as a service, none of the licences is network copyleft (such as the AGPL), and for dual-licensed libraries we only need to follow the licence elected in `NOTICE.md`. Ignoring keeps this review visible in FOSSA, and the issues reappear if a library version changes.
+**Why ignore instead of fix.** These issues are not removed by a simple upgrade: newer versions of Logback, H2, the Jakarta APIs and JAXB declare the same licences, and the upgrades for which FOSSA reports some flags as fixed (Logback, H2) belong to the large framework migration described below. Otherwise, removing the flags would mean replacing core frameworks (Spring Boot, Hibernate, H2). That is not justified, because the licences are compatible with how CardWiki is used: the FOSSA policy assumes the software is distributed, but the backend only runs as a service, none of the licences is network copyleft (such as the AGPL), and for dual-licensed libraries we only need to follow the licence elected in `NOTICE.md`. Ignoring keeps this review visible in FOSSA, and the issues reappear if a library version changes.
 
 ### Privacy and Security
 
@@ -76,7 +76,7 @@ The drop from 36 to 0 active licensing issues has two different causes. Only 3 i
 
 - Upgrading Liquibase removed its three licensing issues (LGPL-3.0, CDDL-1.0, CPL-1.0), three licences and the critical vulnerability CVE-2022-0839.
 - No active licensing issue remains ([`FOSSA-IssuesLicenseIgnored.png`](FOSSA-IssuesLicenseIgnored.png)), so FOSSA did not generate a licensing CSV export.
-- The other vulnerabilities and outdated dependencies remain: they require upgrades of Spring Boot, H2 and Angular.
+- The other vulnerabilities and outdated dependencies remain. Fixing them requires upgrading Spring Boot (2.2 to 3.x, which moves from `javax` to Jakarta EE), H2 (1.4 to 2.x, with a new database file format) and Angular (9 to a supported version). These are large migrations that affect most of the backend and frontend and would need their own testing and measurements, so they were left out of this legal assessment and remain open.
 
 Evidence: [vulnerabilities](exports/CSV_Vulnerability_ISSUES_2026-12-01_191525386Z.csv.zip), [outdated](exports/CSV_Quality_ISSUES_2026-12-01_191605372Z.csv.zip), [`fossa-analyze-output.json`](exports/fossa-analyze-output.json) (local paths made relative).
 
@@ -104,6 +104,7 @@ Evidence: [vulnerabilities](exports/CSV_Vulnerability_ISSUES_2026-12-01_19152538
 ## Limitations and Next Steps
 
 - The licence of the original code must be agreed with its authors.
+- Upgrading Spring Boot, H2 and Angular is the main next step: it would remove most of the 230 vulnerabilities and some licence flags, which FOSSA reports as fixed in newer Logback and H2 versions.
 - Moving the token to an `HttpOnly` cookie with CSRF protection would remove it from JavaScript entirely, but requires changing the login flow.
 - The CSP allows connections and images from any HTTPS host and from `http://localhost:8080`, because the backend address depends on the deployment. This is a compromise: a deployment should restrict it to its own backend, together with `config.prod.ts`. Scripts are still limited to the site itself.
 - Ignoring issues does not change the licences; FOSSA flags them again if a library version changes.
