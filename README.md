@@ -4,9 +4,9 @@
 
 A flashcard learning web app where decks can be edited collaboratively (like in a wiki).
 
-![Backend Tests](https://github.com/cardwiki/cardwiki/workflows/Backend%20Tests/badge.svg)
-![Frontend Tests](https://github.com/cardwiki/cardwiki/workflows/Frontend%20Tests/badge.svg)
-![Backend code coverage](https://codecov.io/gh/cardwiki/cardwiki/branch/master/graph/badge.svg)
+![Backend Tests](https://github.com/Vincenzo2002/CardWiki---SSE-Version/actions/workflows/maven.yml/badge.svg?branch=master)
+![Frontend Tests](https://github.com/Vincenzo2002/CardWiki---SSE-Version/actions/workflows/node.js.yml/badge.svg?branch=master)
+[![FOSSA license scan](https://app.fossa.com/api/projects/custom%2B65427%2Fcardwiki-sse.svg?type=shield&issueType=license)](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md)
 
 ## Features
 
@@ -138,3 +138,17 @@ also bring optimizations into the reference application.
 Issues and pull requests are welcome!
 
 For contributing code, check out our [contributions guide](CONTRIBUTING.md).
+
+## License
+
+The changes made by the CardWiki SSE contributors are licensed under the
+[MIT License](LICENSE). The original CardWiki code does not specify a licence
+and remains under the copyright of its authors; see [NOTICE.md](NOTICE.md).
+
+CardWiki uses open source libraries under their own licences. [NOTICE.md](NOTICE.md)
+lists the licence used for the dual-licensed backend libraries, and the
+frontend production build generates `3rdpartylicenses.txt`, linked from the
+site footer. The licence review with FOSSA is documented in the
+[baseline](sse-reports/baseline/fossa/fossa-legal-assessment.md) and
+[improvements](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md)
+reports.

@@ -23,6 +23,7 @@ import { DeckEditComponent } from './components/deck/deck-edit/deck-edit.compone
 import { CardEditComponent } from './components/card/card-edit/card-edit.component';
 import { SearchComponent } from './components/search/search.component';
 import { AboutComponent } from './components/about/about.component';
+import { PrivacyComponent } from './components/privacy/privacy.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { DeckPreviewComponent } from './components/deck/deck-preview/deck-preview.component';
@@ -78,6 +79,7 @@ const themeFactory = (themeService: ThemeService) => {
     DeckEditComponent,
     SearchComponent,
     AboutComponent,
+    PrivacyComponent,
     DashboardComponent,
     PageNotFoundComponent,
     DeckPreviewComponent,

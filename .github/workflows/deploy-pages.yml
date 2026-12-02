@@ -45,6 +45,7 @@ jobs:
           # Add concrete paths here when testing dynamic routes (e.g. decks/123).
           routes=(
             about
+            privacy
             search
             categories
             users

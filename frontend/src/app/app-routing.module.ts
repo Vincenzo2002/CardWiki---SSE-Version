@@ -10,6 +10,7 @@ import { DeckViewComponent } from './components/deck/deck-view/deck-view.compone
 import { DeckEditComponent } from './components/deck/deck-edit/deck-edit.component';
 import { SearchComponent } from './components/search/search.component';
 import { AboutComponent } from './components/about/about.component';
+import { PrivacyComponent } from './components/privacy/privacy.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { DeckPreviewComponent } from './components/deck/deck-preview/deck-preview.component';
 import { CategoryUpdateComponent } from './components/category/category-update/category-update.component';
@@ -76,6 +77,7 @@ const routes: Routes = [
 
   // static pages
   { path: 'about', component: AboutComponent },
+  { path: 'privacy', component: PrivacyComponent },
   { path: 'help/markdown-syntax', component: MarkdownSyntaxComponent },
 
   // 404

@@ -1,0 +1,16 @@
+version: 3
+
+project:
+  id: cardwiki-sse
+  name: CardWiki - SSE Version
+
+# Scan only the components that make up the distributed application.
+# The benchmarks module (JMH harness) and the parent POM are excluded;
+# see sse-reports/baseline/fossa/ for the rationale.
+targets:
+  only:
+    - type: npm
+      path: frontend
+    - type: maven
+      path: ./
+      target: at.ac.tuwien.sepm.groupphase:backend

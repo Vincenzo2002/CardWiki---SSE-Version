@@ -10,6 +10,15 @@
     <packaging>pom</packaging>
     <name>CardWiki</name>
 
+    <!-- Applies only to the changes by the CardWiki SSE contributors; see NOTICE.md. -->
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <modules>
         <module>backend</module>
         <module>benchmarks</module>
