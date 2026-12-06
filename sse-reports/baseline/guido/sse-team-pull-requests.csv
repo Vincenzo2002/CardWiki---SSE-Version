@@ -1,0 +1,30 @@
+number,author,created_at,state,hours_to_merge,human_approvals,bot_reviews,conversation_comments,title
+1,Vincenzo2002,2026-10-12,merged,14.1,domenicofortunato2401,0,,Add GitHub issue templates
+2,Vincenzo2002,2026-10-12,merged,13.9,domenicofortunato2401,0,,Add pull request template
+3,Vincenzo2002,2026-10-13,merged,0.3,domenicofortunato2401,0,,Configure Git for cross-platform development
+4,Vincenzo2002,2026-10-13,merged,0.2,domenicofortunato2401,0,,Add GitHub Actions workflow for deploying frontend
+5,Vincenzo2002,2026-10-15,merged,1.1,domenicofortunato2401;varos151,0,,Fix build configuration and document environment
+6,Vincenzo2002,2026-10-16,merged,2.1,,0,,Fix GitHub Pages route responses for EcoIndex
+7,Vincenzo2002,2026-10-16,merged,67.6,domenicofortunato2401,0,,Set up isolated JMH benchmarks with Maven
+8,Vincenzo2002,2026-10-24,merged,0.1,,0,,Organize SSE reports and document the baseline workflow
+11,Vincenzo2002,2026-10-24,merged,1.2,,0,,Document the architecture of the original CardWiki application
+17,domenicofortunato2401,2026-10-27,merged,31.1,Vincenzo2002;varos151,0,,Test: Energy tool before changes
+18,domenicofortunato2401,2026-10-29,closed,,,0,,Jmeter tests
+19,domenicofortunato2401,2026-10-29,merged,24.0,Vincenzo2002,1,,Jmeter tests
+20,Vincenzo2002,2026-10-30,merged,16.7,domenicofortunato2401,0,,Microbenchmarking with jmh
+23,varos151,2026-11-03,merged,21.0,Vincenzo2002;domenicofortunato2401,0,,docs(sse): add EnergiBridge baseline measurements (stress and load)
+24,Vincenzo2002,2026-11-04,merged,5.5,domenicofortunato2401;varos151,0,,Refactor(backend): address Creedengo and SonarQube findings
+25,domenicofortunato2401,2026-11-04,merged,3.7,Vincenzo2002;varos151,0,,Enhancement: GreenIT improvements
+26,domenicofortunato2401,2026-11-05,closed,,,0,,Jmeter tests reRun
+27,domenicofortunato2401,2026-11-05,merged,69.6,Vincenzo2002;varos151,0,,Jmeter tests reRun
+28,varos151,2026-11-08,merged,21.3,Vincenzo2002;domenicofortunato2401,0,,test(energibridge): baseline series with varied input and higher load
+30,Vincenzo2002,2026-11-11,merged,19.4,domenicofortunato2401;varos151,0,,feat(docker): add Docker Compose setup for local development
+31,varos151,2026-11-12,merged,4.9,Vincenzo2002;domenicofortunato2401,0,,perf(backend): reduce per-request overhead in deck search and lookup
+32,domenicofortunato2401,2026-11-17,merged,22.0,Vincenzo2002,0,,Jmeter_tests_refined_version
+33,Vincenzo2002,2026-11-19,merged,16.6,,1,,Update EcoIndex baseline reports
+34,Vincenzo2002,2026-11-20,merged,0.1,,0,,Add EcoIndex and Website Carbon results for the optimized frontend
+35,Vincenzo2002,2026-11-20,merged,0.9,,0,,docs: add EcoIndex baseline report for the About page
+36,fossabot,2026-11-30,closed,,,0,,Add license scan report and status
+37,Vincenzo2002,2026-12-01,merged,17.4,domenicofortunato2401,0,,"Legal assessment with FOSSA and licensing, privacy and security improvements"
+38,Vincenzo2002,2026-12-02,closed,,,0,,docs: tidy up README files and SSE reports
+39,Vincenzo2002,2026-12-02,merged,0.0,,0,,docs: tidy up README files and SSE reports
