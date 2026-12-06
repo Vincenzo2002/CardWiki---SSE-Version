@@ -1,0 +1,67 @@
+{
+    "geographical_dispersion":  {
+                                    "description:":  "Geographical Dispersion is a measure of how the members of a community are distributed around the globe and distant from each other.",
+                                    "effects":  [
+
+                                                ],
+                                    "metric_name:":  "Geographical dispersion",
+                                    "value":  0
+                                },
+    "idv":  {
+                "description:":  "IDV represents the degree to which people in a society are integrated into groups. A high level of such a dimension indicates a society in which individuals are expected to take care of only themselves and their immediate families. Conversely, a low level indicates a preference for a tightly-knit framework in society in which individuals can expect their relatives or members of a particular group to look after them in exchange for unquestioning loyalty.",
+                "dispersion_description":  "Your community exhibits a low dispersion value for this index. This could indicate that most of its members share the same preference regarding working in groups or alone.",
+                "dispersion_value":  6.599663291074444,
+                "effects":  [
+                                "Research has demonstrated a correlation between such dispersion and the emergence of radio silence, i.e., a situation where the project is damaged because information exchange does not reach all members of the group but occurs only through a few individuals. This can be explained by the fact that in communities where most individuals have an individualistic approach, there tends to be less information exchange and a preference for a situation where a single individual handles communication. This situation (particularly in geographically distributed teams) can lead to communication overhead and information loss."
+                            ],
+                "metric_name:":  "Individualism"
+            },
+    "ind":  {
+                "description:":  "IND refers to the degree of freedom that societal norms give citizens to fulfill their human desires. A high level (Indulgence) indicates a society that allows relatively free gratification of basic and natural human desires related to enjoying life and having fun. Conversely, a low level (Restraint) indicates a society that controls gratification of needs and regulates it using strict social norms.",
+                "dispersion_description":  "Your community exhibits a low dispersion value for this index. This could indicate that individuals share the same view on how much the state or organizations should support individuals in leisure activities rather than work activities.",
+                "dispersion_value":  6.599663291074444,
+                "effects":  [
+
+                            ],
+                "metric_name:":  "Indulgence"
+            },
+    "lto":  {
+                "description:":  "LTO measures how much people are oriented toward a long-term outlook in contrast to a more short-term. A high degree in this index (Long-Term) indicates that people encourage thrift and efforts in modern education as a way to prepare for the future. On the contrary, a lower degree of this index (Short-Term) indicates that people tend to honor traditions and value steadfastness.",
+                "dispersion_description":  "Your community exhibits a low dispersion value for this index. This could indicate that your community shares the same perspective on how the team\u0027s vision should be set (whether long-term or short-term).",
+                "dispersion_value":  3.7712361663282534,
+                "effects":  [
+
+                            ],
+                "metric_name:":  "Long term Orientation"
+            },
+    "mas":  {
+                "description:":  "MAS represents a contrast between two preferences. The Masculinity side (high level) is defined as \u0027a preference in society for achievement, heroism, assertiveness and material rewards for success\u0027. In contrast, the Femininity side (low level) represents \u0027a preference for cooperation, caring for the weak and quality of life\u0027.",
+                "dispersion_description":  "Your community exhibits a low dispersion value for this index. This could indicate that the members of your community share the same view on what is more important: prevailing over others or creating a social and non-competitive environment.",
+                "dispersion_value":  13.199326582148887,
+                "effects":  [
+
+                            ],
+                "metric_name:":  "Masculinity"
+            },
+    "null_values":  {
+
+                    },
+    "pdi":  {
+                "description:":  "PDI expresses the degree to which the less powerful members of a society accept and expect that power is distributed unequally. People in societies exhibiting a high level of Power Distance accept a hierarchical order in which everybody has a determined place. On the contrary, in societies with low Power Distance, people strive to equalize the distribution of power and demand justification for power inequalities.",
+                "dispersion_description":  "Your community exhibits low dispersion values for this index. This could indicate that most of its members share similar views on how power should be distributed.",
+                "dispersion_value":  3.299831645537222,
+                "effects":  [
+
+                            ],
+                "metric_name:":  "Power Distance"
+            },
+    "uai":  {
+                "description:":  "UAI expresses the degree to which the members of a society feel uncomfortable with uncertainty and ambiguity. Countries exhibiting high level of UAI maintain rigid codes of belief and behavior and are intolerant of unorthodox behavior and ideas. Conversely, a low level of UAI indicates societies that maintain a more relaxed attitude in which practice counts more than principles.",
+                "dispersion_description":  "Your community exhibits a low dispersion value for this index. This could indicate that the individuals in your community have the same level of risk tolerance (either low or high).",
+                "dispersion_value":  5.185449728701348,
+                "effects":  [
+
+                            ],
+                "metric_name:":  "Uncertainity"
+            }
+}

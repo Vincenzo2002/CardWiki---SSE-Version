@@ -151,7 +151,7 @@ with raw outputs, screenshots, and English notes. See the
 | 🍃 [EcoIndex](https://www.ecoindex.fr/) | Web footprint | Environmental score of the deployed frontend pages | Screenshots: [baseline](sse-reports/baseline/ecoindex/), [improvements](sse-reports/sse-improvements/ecoindex/) |
 | 🖼️ GreenIT-Analysis | Web footprint | Six frontend pages, measured in a local production build | [GreenIT report](sse-reports/sse-improvements/greenit-analysis/greenit-report.md) |
 | 🔐 [FOSSA](https://fossa.com/) | Legal | Licences of the backend and frontend dependencies | [Baseline](sse-reports/baseline/fossa/fossa-legal-assessment.md), [improvements](sse-reports/sse-improvements/fossa/legal-assessment-improvements.md) |
-| 🧭 GUIDO | Social | Community smells in the team's collaboration | To complete: analysis not yet performed |
+| 🧭 GUIDO | Social | Community smells in the team's collaboration | [Baseline](sse-reports/baseline/guido/guido-community-analysis.md) |
 
 Shorter execution times alone do not show lower energy consumption; only
 EnergiBridge measures energy directly.
