@@ -8,19 +8,16 @@ each run; the full JMeter dashboards are linked in the detailed sections.
 
 | | Baseline (B) | SSE improvements (I) |
 |---|---|---|
-| Result directories | `baseline/jmeter/*/run02-varied-*` | `sse-improvements/jmeter/*/run01-varied-*` |
-| Date (UTC) | 2026-11-05, 15:00–16:31 | 2026-11-17, 08:50–10:20 |
-| Declared application commit | `effaf820971d298422ddaea15ab73b9cef5b25e0` | `0badfec448f93d1a96ad413980721ea1e2300965` |
-| Dataset | Database dev; input from `jmeter/data/varied.csv` | same |
-| Input CSV | 15 search/deck pairs, 5 decks, SHA-256 `e1e17f56…` | same file (same SHA-256) |
-| Test plans and runner | identical SHA-256 for every `.jmx` and for the runner | same |
-| Workload | think time 500 ms; same users, ramp-up and durations per scenario | same |
-| Environment | macOS 26.6.2, Apple A18 Pro (6 cores, arm64), 8 GB RAM, Temurin JDK 11.0.32.1, JMeter 5.6.3 | same |
-| Outcome | all runs `completed`, JMeter and report exit code 0 | same |
+| Results | `baseline/jmeter/*/run02-varied-*` | `sse-improvements/jmeter/*/run01-varied-*` |
+| Date (UTC) | 2026-11-05 | 2026-11-17 |
+| Commit | `effaf82` | `0badfec` |
 
-The metadata of each pair was checked automatically: apart from the commit and
-the date, every recorded setting is identical. Concurrency was confirmed in
-every phase (peak recorded threads equal to the configured users).
+Everything else is identical in both series: test plans and runner, input CSV
+(`jmeter/data/varied.csv`: 15 search/deck pairs, 5 decks), dev database, think
+time of 500 ms, users, ramp-up and durations. Both ran on the same machine
+(macOS 26.6.2, Apple A18 Pro, 8 GB RAM, JDK 11, JMeter 5.6.3), and all runs
+completed without errors. This was checked automatically on the metadata of
+each pair; every phase reached the configured number of users.
 
 ## Method
 
@@ -99,7 +96,7 @@ No run, in either version, produced errors.
 
 ### Load, 50 users
 
-Runs: [`baseline/.../run02-varied-u050`](../../baseline/jmeter/load_test/run02-varied-u050/report/index.html) and [`sse-improvements/.../run01-varied-u050`](load_test/run01-varied-u050/report/index.html).
+Runs: [`baseline/.../run02-varied-u050`](../../baseline/jmeter/load_test/run02-varied-u050/) and [`sse-improvements/.../run01-varied-u050`](load_test/run01-varied-u050/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109,7 +106,7 @@ Runs: [`baseline/.../run02-varied-u050`](../../baseline/jmeter/load_test/run02-v
 
 ### Load, 200 users
 
-Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/load_test/run02-varied-u200/report/index.html) and [`sse-improvements/.../run01-varied-u200`](load_test/run01-varied-u200/report/index.html).
+Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/load_test/run02-varied-u200/) and [`sse-improvements/.../run01-varied-u200`](load_test/run01-varied-u200/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -119,7 +116,7 @@ Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/load_test/run02-v
 
 ### Load, 500 users
 
-Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/load_test/run02-varied-u500/report/index.html) and [`sse-improvements/.../run01-varied-u500`](load_test/run01-varied-u500/report/index.html).
+Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/load_test/run02-varied-u500/) and [`sse-improvements/.../run01-varied-u500`](load_test/run01-varied-u500/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -129,7 +126,7 @@ Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/load_test/run02-v
 
 ### Stress, 20 → 2,000 → 20 users
 
-Runs: [`baseline/.../run02-varied-u2000`](../../baseline/jmeter/stress_test/run02-varied-u2000/report/index.html) and [`sse-improvements/.../run01-varied-u2000`](stress_test/run01-varied-u2000/report/index.html).
+Runs: [`baseline/.../run02-varied-u2000`](../../baseline/jmeter/stress_test/run02-varied-u2000/) and [`sse-improvements/.../run01-varied-u2000`](stress_test/run01-varied-u2000/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -145,7 +142,7 @@ Runs: [`baseline/.../run02-varied-u2000`](../../baseline/jmeter/stress_test/run0
 
 ### Spike, 20 → 200 → 20 users
 
-Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/spike_test/run02-varied-u200/report/index.html) and [`sse-improvements/.../run01-varied-u200`](spike_test/run01-varied-u200/report/index.html).
+Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/spike_test/run02-varied-u200/) and [`sse-improvements/.../run01-varied-u200`](spike_test/run01-varied-u200/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -161,7 +158,7 @@ Runs: [`baseline/.../run02-varied-u200`](../../baseline/jmeter/spike_test/run02-
 
 ### Spike, 20 → 500 → 20 users
 
-Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/spike_test/run02-varied-u500/report/index.html) and [`sse-improvements/.../run01-varied-u500`](spike_test/run01-varied-u500/report/index.html).
+Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/spike_test/run02-varied-u500/) and [`sse-improvements/.../run01-varied-u500`](spike_test/run01-varied-u500/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -177,7 +174,7 @@ Runs: [`baseline/.../run02-varied-u500`](../../baseline/jmeter/spike_test/run02-
 
 ### Soak, 100 users
 
-Runs: [`baseline/.../run02-varied-u100`](../../baseline/jmeter/soak_test/run02-varied-u100/report/index.html) and [`sse-improvements/.../run01-varied-u100`](soak_test/run01-varied-u100/report/index.html).
+Runs: [`baseline/.../run02-varied-u100`](../../baseline/jmeter/soak_test/run02-varied-u100/) and [`sse-improvements/.../run01-varied-u100`](soak_test/run01-varied-u100/).
 
 | Phase | Endpoint | Samples (B / I) | Errors (B / I) | Mean ms (B → I) | Δ mean | p95 ms (B → I) | Δ p95 | Throughput req/s (B → I) | Δ throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|

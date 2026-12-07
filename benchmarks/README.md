@@ -1,11 +1,8 @@
-# JMH benchmarks
+# 🚀 JMH benchmarks
 
-This Maven module contains the [JMH](https://github.com/openjdk/jmh)
-microbenchmarks of CardWiki's backend. It depends on the backend's `plain` JAR
-and is built together with it from the parent POM at the repository root.
-
-The design, results, and limitations of each benchmark are described in the
-reports under [`sse-reports/`](../sse-reports/sse-improvements/jmh/). Start from
+Maven module with the [JMH](https://github.com/openjdk/jmh) microbenchmarks of
+the CardWiki backend. It depends on the backend's `plain` JAR and is built with
+it from the parent POM at the repository root. Results and limitations are in
 the [JMH overview](../sse-reports/sse-improvements/jmh/jmh-overview.md).
 
 | Benchmark | Report |
@@ -17,29 +14,30 @@ the [JMH overview](../sse-reports/sse-improvements/jmh/jmh-overview.md).
 | `SimpleLearnServiceBenchmark` | [Learning attempts](../sse-reports/sse-improvements/jmh/simple-learn-service/save-attempt-comparison.md) |
 | `SimpleDeckServiceBenchmark` | [Deck copy](../sse-reports/sse-improvements/jmh/simple-deck-service/deck-copy-comparison.md) |
 
-## Build
+## 🛠️ Build
 
-Use **JDK 11**, as required by the backend; see the
-[backend setup](../backend/README.md) for JDK selection and build
-troubleshooting. From the repository root:
+Use **JDK 11**, as for the [backend](../backend/README.md). From the
+repository root:
 
 ```sh
 mvn -pl benchmarks -am clean package -DskipTests
 ```
 
-`-am` also builds the backend. Omit `-DskipTests` to run the backend tests too.
+`-am` also builds the backend; omit `-DskipTests` to run its tests too.
 
-## Run
+<a id="run"></a>
+
+## ▶️ Run
 
 ```sh
 # List the benchmarks
 java -jar benchmarks/target/benchmarks.jar -l
 
-# Quick check that a benchmark runs (timings are not valid measurements)
+# Quick check that a benchmark runs (not a valid measurement)
 java -jar benchmarks/target/benchmarks.jar 'CategoryMapperBenchmark' \
   -wi 1 -i 1 -w 100ms -r 100ms -f 1 -t 1 -foe true
 
-# Full measurement with the default settings, saving JSON and log
+# Full measurement, saving JSON and log
 set -o pipefail
 java -jar benchmarks/target/benchmarks.jar 'CategoryMapperBenchmark' \
   -t 1 -foe true -rf json \
@@ -47,18 +45,18 @@ java -jar benchmarks/target/benchmarks.jar 'CategoryMapperBenchmark' \
   2>&1 | tee sse-reports/baseline/jmh/category-mapper/category-mapper-run02.log
 ```
 
-Each benchmark's default settings are 3 one-second warmup iterations, 5
-one-second measurement iterations, and 2 JVM forks per input. Use an unused run
-number for each run, as JMH overwrites existing files. Save results for the
-original code under `sse-reports/baseline/jmh/` and for optimized code under
-`sse-reports/sse-improvements/jmh/`. The output directory does not select the
-code version: rebuild with the intended implementation first.
+By default each benchmark runs 3 warmup and 5 measurement iterations of one
+second, with 2 JVM forks per input.
 
-## Add a benchmark
+* Save results of the original code under `sse-reports/baseline/jmh/` and of
+  the optimized code under `sse-reports/sse-improvements/jmh/`. The output path
+  does not select the code version: rebuild the intended version first.
+* Use a new run number each time, because JMH overwrites existing files.
+
+## ➕ Add a benchmark
 
 Add a class to `src/main/java/at/ac/tuwien/sepm/groupphase/benchmarks/` with
 public `@Benchmark` methods. Prepare inputs in `@Setup`, outside the measured
-method, and return the result or consume it with a `Blackhole`. Record the
-commit, command, and environment of each run as described in the
-[reports guide](../sse-reports/README.md), and follow the
+method, and return the result or pass it to a `Blackhole`. Record each run as
+described in the [reports guide](../sse-reports/README.md) and follow the
 [branch workflow](../README.md#branches-and-improvements).

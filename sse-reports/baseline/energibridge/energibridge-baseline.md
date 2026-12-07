@@ -115,7 +115,7 @@ python analyze_energibridge.py baseline/stress-varied-u2000 --compare ../../sse-
 ```
 
 The results are in the
-[improvements report](../../sse-improvements/energibridge/README.md).
+[improvements report](../../sse-improvements/energibridge/energibridge-comparison.md).
 
 ## Limitations
 

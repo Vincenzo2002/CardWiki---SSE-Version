@@ -1,49 +1,46 @@
-# Contributing to CardWiki
+# 🤝 Contributing to CardWiki
 
-Write all project documentation, README files, and measurement notes in English.
+Write all documentation, README files and measurement reports in English.
 
-For branches, SSE measurements, and results, follow the
-[workflow in the main README](README.md#branches-and-improvements). Create a
-temporary branch from `master` for each improvement and submit a pull request
-back to `master`. Keep application optimizations out of `baseline`.
+For each improvement, create a temporary branch from `master` and open a pull
+request back to `master`; never merge optimizations into `baseline`. See the
+[branch workflow](README.md#branches-and-improvements) for details, and the
+[reports guide](sse-reports/README.md) for how to save SSE results.
 
-## Backend
+## ⚙️ Backend
 
-For developing the backend we recommend [IntelliJ](https://www.jetbrains.com/idea/). Since we use [Lombok](https://projectlombok.org/) to generate getters and setters of DTOs, you will also want to install the [Lombok plugin for your IDE](https://projectlombok.org/setup/overview).
+We recommend [IntelliJ](https://www.jetbrains.com/idea/). The backend uses
+[Lombok](https://projectlombok.org/) to generate getters and setters, so install
+the [Lombok plugin for your IDE](https://projectlombok.org/setup/overview). For
+setup, running and VS Code troubleshooting, see the
+[backend README](backend/README.md).
 
-If you start the backend with the `dev` profile, the database is populated with test data and you can easily log in with a test user and a test admin:
+### 🗄️ Database migrations
 
-	./backend/run-dev.sh
+Database changes are managed with [Liquibase](https://www.liquibase.org/), in
+`backend/src/main/resources/db/migration/`. Starting the application applies
+all new migrations. To generate a changelog from changed entities:
 
-Note that if the H2 database is not clean, the test data won't be inserted
+1. Change the entities, keeping the database on the previous version.
+2. From `backend/`, run `mvn compile` and `mvn liquibase:diff`. This creates
+   `liquibase-diff-changeLog.xml`.
+3. Check the changes, rename the file and include it in
+   `db.changelog-master.xml`.
+4. Optionally, run `mvn liquibase:updateSQL` to inspect the SQL statements
+   (written under `target/`).
+5. Start the application and check that the migration works, for example in
+   the logs or in the H2 console (`/h2-console`).
 
-### Database migration
+## 🖥️ Frontend
 
-For database migration we use [Liquibase](https://www.liquibase.org/). Changes in the database scheme are stored in the migration folder.
+We recommend IntelliJ or [VS Code](https://code.visualstudio.com/). For setup
+and running, see the [frontend README](frontend/README.md). From `frontend/`,
+check the code with `npm run lint` and fix what can be fixed automatically with
+`npm run lint -- --fix`.
 
-To automatically generate the changelog you can follow these steps:
+### 🧪 Cypress tests
 
-1. Make changes in the entities
-2. Have your database on the previous version without your changes
-3. Run `mvn compile` and `mvn liquibase:diff`. The file liquibase-diff-changeLog.xml will be generated
-4. Verify the changes
-5. Rename it and include it in db.changelog-master.xml
-6. Optionally run `mvn liquibase:updateSQL` to inspect the SQL statements (somewhere in the target folder)
-7. Run the application to see if the migration works (e.g. inspect the logs, or the tables via the h2-console)
-
-In general, running the application will apply all new database migrations.
-
-## Frontend
-
-For developing the frontend we recommend either IntelliJ or [VS Code](https://code.visualstudio.com/).
-
-Angular provides `ng lint` for linting the source and `ng lint --fix` for fixing linting erros.
-
-### Cypress tests
-
-For end-to-end (E2E) testing we use [Cypress](https://docs.cypress.io). When writing and running tests, keep in mind that:
-
-- our E2E tests use our backend server
-- our E2E tests all use the same database
-
-To open the testing UI, first start the backend and serve the frontend, afterwards run `npm run cypress:open`. From there you can select which tests should run and interactively watch and debug them. Test runs likely require erasing the database and restarting the backend server.
+End-to-end tests use [Cypress](https://docs.cypress.io). They run against the
+real backend and all share the same database. Start the backend and the
+frontend, then run `npm run cypress:open` to choose, watch and debug the tests.
+Repeated runs may require erasing the database and restarting the backend.
