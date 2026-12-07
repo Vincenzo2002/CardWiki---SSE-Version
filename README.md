@@ -145,7 +145,7 @@ with raw outputs, screenshots, and English notes. See the
 | --- | --- | --- | --- |
 | 🚀 [JMH](https://github.com/openjdk/jmh) | Backend performance | Seven microbenchmarks of backend mappers and services | [JMH overview](sse-reports/sse-improvements/jmh/jmh-overview.md) |
 | 🧪 [JMeter](https://jmeter.apache.org/) | Backend performance | Load, stress, spike, and soak tests of deck search and retrieval | [JMeter comparison](sse-reports/sse-improvements/jmeter/jmeter-comparison.md) |
-| ⚡ [EnergiBridge](https://github.com/tdurieux/EnergiBridge) | Energy consumption | CPU energy of the backend under the JMeter load and stress tests | [Baseline](sse-reports/baseline/energibridge/README.md), [improvements](sse-reports/sse-improvements/energibridge/README.md) |
+| ⚡ [EnergiBridge](https://github.com/tdurieux/EnergiBridge) | Energy consumption | CPU energy of the backend under the JMeter load and stress tests | [Baseline](sse-reports/baseline/energibridge/energibridge-baseline.md), [improvements](sse-reports/sse-improvements/energibridge/energibridge-comparison.md) |
 | ✅ Creedengo (SonarQube plugin) | Code quality | Energy-related code smells in the Java backend | [Review of the findings](sse-reports/sse-improvements/creedengo/creedengo-sonarqube-review.md) |
 | 🌐 [Website Carbon](https://www.websitecarbon.com/) | Web footprint | Estimated emissions of the deployed frontend pages | Screenshots: [baseline](sse-reports/baseline/websitecarbon/), [improvements](sse-reports/sse-improvements/websitecarbon/) |
 | 🍃 [EcoIndex](https://www.ecoindex.fr/) | Web footprint | Environmental score of the deployed frontend pages | Screenshots: [baseline](sse-reports/baseline/ecoindex/), [improvements](sse-reports/sse-improvements/ecoindex/) |

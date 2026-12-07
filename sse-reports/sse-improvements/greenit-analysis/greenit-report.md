@@ -1,8 +1,7 @@
 # GreenIT-Analysis: frontend pages (baseline vs improvements)
 
 This report summarises the GreenIT-Analysis results for six CardWiki pages,
-before and after the frontend changes introduced in commit `3e466528`
-(2026-11-04). It replaces the previous per-page reports.
+before and after the frontend changes in commit `3e466528` (2026-11-04).
 
 ## Measurement environment
 

@@ -1,94 +1,74 @@
-# CardWiki Backend
+# ⚙️ CardWiki Backend
 
-## Requirements
+Spring Boot application of CardWiki. Run all commands from `backend/`.
 
-Use JDK 11 for Maven and for the project runtime in your IDE. Check the runtime
-with `mvn -version`; setting `java.version` in the POM does not select the JDK
-used to launch Maven.
+## 🛠️ Requirements
 
-On macOS, select an installed JDK 11 for the current terminal with:
+Use **JDK 11** and Maven. No database server is needed: the application uses a
+local H2 file. Check that `mvn -version` reports **Java 11**; the POM does not
+select the JDK that runs Maven.
+
+On macOS, select JDK 11 for the current terminal with:
 
 ```sh
 export JAVA_HOME=$(/usr/libexec/java_home -v 11)
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-On Windows or Linux, set `JAVA_HOME` to your own JDK 11 installation and add its
-`bin` directory to `PATH`. Reopen the terminal and verify `mvn -version`.
-No database server installation is needed: the application uses a local H2 file.
+On Windows or Linux, set `JAVA_HOME` to your JDK 11 and add its `bin` directory
+to `PATH`, then reopen the terminal.
 
-## VS Code troubleshooting
+## ▶️ Run
 
-Install the Java extensions and use `Java: Configure Java Runtime` to select
-your JDK 11 for this Maven project. The JDK running the language server can be
-different from the project's JDK; do not force the language server itself to
-run on Java 11. Keep machine-specific JDK paths in local settings.
+Start the backend with sample data (the `dev` profile):
 
-If Java extension 1.57.0 reports `Flexible Constructor Bodies` on Lombok
-annotations, use **Language Support for Java(TM) by Red Hat 1.56.0** as a
-workaround, as described in the [upstream issue](https://github.com/redhat-developer/vscode-java/issues/4521).
-Avoid automatically updating that extension to the affected version.
+```sh
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+```
 
-If Maven succeeds but VS Code reports unresolved imports in
-`target/generated-sources/annotations`, open the Command Palette, run
-`Java: Force Java Compilation`, and select `Full`. Wait for `Java: Ready`.
-This rebuilds the IDE's classes and diagnostics after Maven regenerates files.
-Do not edit generated mapper implementations directly.
+On macOS/Linux, `./run-dev.sh` does the same. Sample data is inserted only into
+an empty database. Open the frontend at `http://localhost:4200` and choose
+**Test User** or **Test Admin** on the login page. Without a profile
+(`mvn spring-boot:run`) the backend starts with no sample data.
 
-If Maven tests fail with `NoClassDefFoundError: LImageMapper;` in a generated
-`UserMapperImpl`, or JMH reports `Unresolved compilation problems`, the editor
-may have overwritten Maven's generated classes while the build was running.
-Disable **Java: Autobuild Enabled** in this workspace's VS Code settings
-(`"java.autobuild.enabled": false`), then rerun `mvn clean package` with JDK 11.
-This leaves compilation to Maven; do not force IDE compilation during the
-Maven build. If VS Code has not applied the setting, reload its window before
-rebuilding. Keep this preference in the local, ignored `.vscode/settings.json`.
+Run the tests with:
 
-## How to run it
+```sh
+mvn test
+```
 
-Run these commands from `backend/`.
+If build artifacts are stale, run `mvn clean test`.
 
-### Start the backend
+<a id="vs-code-troubleshooting"></a>
 
-	mvn spring-boot:run
+## 🧩 VS Code troubleshooting
 
-### Start the backend with test data
+* **JDK:** run `Java: Configure Java Runtime` and select your JDK 11 for this
+  project. Keep machine-specific paths in the local `.vscode/` settings.
+* **`Flexible Constructor Bodies` on Lombok annotations:** this comes from Java
+  extension 1.57.0. Use **Language Support for Java(TM) by Red Hat 1.56.0** and
+  disable its automatic update
+  ([upstream issue](https://github.com/redhat-developer/vscode-java/issues/4521)).
+* **Unresolved imports in `target/generated-sources/annotations`** after a
+  successful Maven build: run `Java: Force Java Compilation`, choose `Full` and
+  wait for `Java: Ready`. Do not edit the generated mappers.
+* **`NoClassDefFoundError: LImageMapper;` in tests, or `Unresolved compilation
+  problems` in JMH:** VS Code overwrote Maven's generated classes during the
+  build. Set `"java.autobuild.enabled": false` in `.vscode/settings.json`,
+  reload the window and rerun `mvn clean package`.
 
-If the database is not clean, the test data won't be inserted
+## 🌍 SSE analyses
 
-	mvn spring-boot:run -Dspring-boot.run.profiles=dev
+The JMH microbenchmarks are in the separate [`benchmarks` module](../benchmarks/README.md).
+Save the results of other backend analyses under `sse-reports/`, as described
+in the [reports guide](../sse-reports/README.md), and follow the
+[branch workflow](../README.md#branches-and-improvements).
 
-On macOS/Linux, `./run-dev.sh` is a shortcut for the same command.
-Open the frontend at `http://localhost:4200` and choose **Test User** or
-**Test Admin** on the login page. External OAuth providers require separate
-credentials when used outside this development login flow.
+## 🚀 Deployment
 
-### Run the tests
+Configure `src/main/resources/application-prod.yml` and run the backend with
+`-Dspring-boot.run.profiles=prod`. To give a user admin rights, run:
 
-	mvn test
-
-If build artifacts are stale, run `mvn clean test`. If VS Code subsequently
-shows unresolved imports in generated sources, use the full IDE compilation
-described above.
-
-## JMH benchmarks
-
-Microbenchmarks live in the separate [`benchmarks` module](../benchmarks/README.md).
-Build them from the repository root with `mvn clean package` using JDK 11.
-The backend also produces a `plain` JAR for that module; JMH dependencies and
-benchmark sources stay outside the application module.
-
-For other backend analyses, save outputs in the tool's directory under
-`sse-reports/baseline/` or `sse-reports/sse-improvements/`, according to the
-application version measured. Follow the [report guide](../sse-reports/README.md)
-and the [branch workflow](../README.md#branches-and-improvements): each
-optimization is developed on a temporary branch from `master`, while `baseline`
-keeps the application without SSE optimizations.
-
-## Deployment
-
-Configure `src/main/resources/application-prod.yml` and run it with `-Dspring-boot.run.profiles=prod`.
-
-To initially give your user admin rights run:
-
-	mvn spring-boot:run -Dspring-boot.run.profiles=makeAdmin -Dspring-boot.run.arguments=--admin-username=<username>
+```sh
+mvn spring-boot:run -Dspring-boot.run.profiles=makeAdmin -Dspring-boot.run.arguments=--admin-username=<username>
+```
