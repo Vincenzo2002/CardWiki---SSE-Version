@@ -1,7 +1,5 @@
 # JMH: microbenchmark overview (baseline vs improvements)
 
-Experiments: **2026-10-28 to 2026-10-30**. Reports reviewed: **2026-10-30**.
-
 We evaluated six code changes using seven JMH benchmarks. Five changes reduced
 execution time in specific tested scenarios. These results concern individual Java operations, not the performance
 of the whole application.
