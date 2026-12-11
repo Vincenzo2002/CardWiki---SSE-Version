@@ -122,6 +122,9 @@ To start again with an empty Docker database and no uploaded images, run
 
 ## 🌍 Sustainable Software Engineering (SSE)
 
+📘 The complete analysis, methodology, and results are described in the
+[technical report](docs/Technical_Report_DiMicco_Fortunato_Lebedovych.pdf).
+
 The frontend, backend, and measurement tools are maintained in one repository:
 
 ```text
@@ -129,7 +132,7 @@ frontend/                  Angular application
 backend/                   Spring Boot application
 benchmarks/                Configured JMH benchmarks
 jmeter/                    JMeter test plans and runner
-docs/                      Architecture analysis
+docs/                      Architecture analysis and technical report
 sse-reports/
   baseline/                Results before optimization
   sse-improvements/        Results after optimization
